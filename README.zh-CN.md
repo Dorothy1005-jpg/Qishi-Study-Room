@@ -1,10 +1,14 @@
 # 栖时 · 个人自习室
 
-[进入自习室](https://qishi-study-desk-8246.tautpier16.chatgpt.site/) · [English](README.md)
+[进入自习室](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=zh) · [English](README.md)
 
 打开网页就能安排一次自习。可以直接专注 50 分钟、休息 10 分钟，也可以给每项任务单独设置时长和轮数。
 
 ![夜读书桌](assets/cover.jpg)
+
+## 界面语言
+
+可直接打开[简体中文](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=zh)或 [English](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=en)。从[默认入口](https://qishi-study-desk-8246.tautpier16.chatgpt.site/)进入时，首次跟随浏览器语言。登录页和自习室右上角都能切换语言，浏览器会记住选择。切换不打断计时和音乐，任务名、歌单名与寄语保留原文。
 
 ## 使用方法
 
@@ -19,6 +23,7 @@
 
 ```sh
 node scripts/test.mjs
+node scripts/language-test.mjs
 node scripts/preview.mjs
 ```
 

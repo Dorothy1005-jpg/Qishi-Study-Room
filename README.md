@@ -1,17 +1,17 @@
 # Qishi · 栖时
 
-[Open the study room](https://qishi-study-desk-8246.tautpier16.chatgpt.site/) · [中文说明](README.zh-CN.md)
+[Open the study room](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=en) · [中文说明](README.zh-CN.md)
 
-Qishi is a personal study room in the browser. Start a 50-minute focus session with a 10-minute break, or pick a task to load its own schedule. The interface is in Chinese.
+Qishi is a personal study room in the browser. Start a 50-minute focus session with a 10-minute break, or pick a task to load its own schedule. Use [English](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=en) or [简体中文](https://qishi-study-desk-8246.tautpier16.chatgpt.site/?lang=zh). On the [main page](https://qishi-study-desk-8246.tautpier16.chatgpt.site/), Qishi follows your browser language until you choose a language. Use the top-right switch on the sign-in page or in the room. Your browser remembers the choice. Switching keeps the timer running and preserves your own text.
 
 ![An open book and a glass of coffee on the study desk](assets/cover.jpg)
 
 ## A study session
 
-1. Choose **注册账号** to register with a phone number and password. Save the recovery code shown once after registration. The number serves as a login name. There is no SMS verification or ChatGPT sign-in.
-2. Choose **添加任务** to set a task’s duration, break and number of rounds. Dragging a task changes the order while keeping the current timer attached to its task.
-3. Choose **开始专注**. When the timer ends, confirm a completed round or record only the time. Pauses and breaks are excluded.
-4. Open **月度总览** to see daily focus time and completed tasks. Music, backgrounds and a personal motto can be changed independently.
+1. Choose **Create account** to register with a phone number and password. Save the recovery code shown once after registration. The number serves as a login name. There is no SMS verification or ChatGPT sign-in.
+2. Choose **Add task** to set a task’s duration, break and number of rounds. Dragging a task changes the order while keeping the current timer attached to its task.
+3. Choose **Start focus**. When the timer ends, confirm a completed round or record only the time. Pauses and breaks are excluded.
+4. Open **Calendar** to see daily focus time and completed tasks. Music, backgrounds and a personal motto can be changed independently.
 
 ## Run locally
 
@@ -19,6 +19,7 @@ With Node.js 22 or newer, run the following from the repository root. No package
 
 ```sh
 node scripts/test.mjs
+node scripts/language-test.mjs
 node scripts/preview.mjs
 ```
 
