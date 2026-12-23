@@ -50,3 +50,20 @@ check('en-US','',"assert(!english)")
 check('zh-CN','?lang=en',"assert(english);assert.equal(weekdays()[0],'Mon')")
 check('en-US','?lang=zh',"assert(!english)")
 console.log('Language and timer checks passed')
+check('en-US','',`
+  let writes=0
+  for(const slot of clockDigits){
+    let value=''
+    Object.defineProperty(slot,'textContent',{get:()=>value,set:v=>{writes++;value=v}})
+  }
+  for(let seconds=180*60;seconds>=0;seconds--){
+    const digits=String(Math.floor(seconds/60)).padStart(2,'0')+String(seconds%60).padStart(2,'0')
+    const before=clockDigits.map(slot=>slot.textContent)
+    const expected=digits.padStart(5,' ').split('').filter((v,i)=>before[i]!==v.trim()).length
+    writes=0
+    for(let i=0;i<4;i++)drawClock(seconds)
+    assert.equal(clockDigits.map(slot=>slot.textContent).join(''),digits)
+    assert.equal(writes,expected)
+  }
+`)
+console.log('All 10,801 countdown states passed without redundant digit writes')
