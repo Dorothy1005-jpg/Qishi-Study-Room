@@ -1,0 +1,11 @@
+{
+  "name": "qishi-study-room",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node scripts/test.mjs"
+  }
+}

@@ -1,0 +1,196 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>栖时 · 个人自习室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#42291f;font:15px/1.6 "PingFang SC",sans-serif;background:#ddd5c4;--sky:#f1ce9f;--hill:#b27647;--wood:#aa8064;--wall:#cbbda6}body[data-t="1"]{--sky:#f1bb89;--hill:#b56538;--wood:#986a55;--wall:#c5a28f}body[data-t="2"]{--sky:#c69b7d;--hill:#885138;--wood:#78422c;--wall:#a8795b}
+#scene,#photo{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background-size:cover;background-position:center}#photo{z-index:-1}
+button,input,select{font:inherit;color:inherit;border:none;border-radius:12px;padding:9px 12px;background:#f7eadb;max-width:100%}button,select{cursor:pointer}button{background:transparent}button:hover{background:#eedac4}button:disabled{opacity:.45;cursor:default}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer{padding:20px 4%}header{background:linear-gradient(#fff9eeaa,transparent)}b.logo{font: bold 24px Songti SC,serif;letter-spacing:4px}small,.sub{font-size:13px;color:#74543f}.pill,.card,dialog{background:#fff8ede8;backdrop-filter:blur(18px);box-shadow:0 12px 45px #493f3020;border:1px solid #ffffff95;border-radius:24px}.pill{padding:8px 16px;font-size:14px}.card{padding:23px;min-width:0}main{width:92%;max-width:1490px;margin:auto;min-height:calc(100svh - 165px);display:grid;grid-template-columns: minmax(255px,25%) 1fr minmax(285px,26%);gap:2vw;align-items:center;padding:32px 0 9vh}h2,h3,p{margin:0 0 14px}h2{font-size:19px;font-weight:600}h3{font-size:16px}.hero{text-align:center;filter:drop-shadow(0 2px 20px #fff9ea);padding:25px 0}.modes{display:inline-flex;background:#fffaf0a8;padding:4px;border-radius:40px}.modes button{font-size:14px;border-radius:40px;padding:7px 16px}.on,.primary,.on:hover{background:#804526;color:white}.primary:hover{background:#5b301d}.primary{padding:12px 26px;border-radius:30px}.time{font:normal clamp(76px,9.7vw,165px)/1.25 Georgia,serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:18px 0 0}.hero h2{overflow-wrap:anywhere;font-weight:500;margin:5px 0 24px}.hero .primary{min-width:158px;font-size:17px}.line{height:4px;background:#ebd7c4;border-radius:5px;overflow:hidden;margin:12px 0 18px}.line div{height:100%;background:#be783f}.entry{display:flex;align-items:center;gap:9px;border-top:1px solid #8882;padding:12px 2px}.entry button{padding:4px}.entry span{flex:1;overflow-wrap:anywhere}.entry:first-child{border:0}.current{background:#f5dcc3;border-radius:13px;padding:10px 7px}.drag{cursor:grab;color:#a37857}.add{border:1px dashed #c99d79;width:100%;margin-top:14px}.scroll{max-height:32vh;overflow:auto}.cover{width:105px;height:105px;border-radius:50%;background:repeating-radial-gradient(#38241b 0 2px,#51372b 3px 4px);display:grid;place-items:center;margin:18px auto;box-shadow:4px 7px 14px #45342328}.cover i{height:46px;width:46px;background:radial-gradient(#fff8e6 10%,#d6ad8d 12%);border-radius:50%}audio{width:100%;height:36px}select{min-width:0}dialog{background:#fffdf6;width:min(444px,94%);padding:26px;color:inherit}dialog::backdrop{background:#292d2555;backdrop-filter:blur(5px)}label{display:block;margin:13px 0}input:not([type=file]){width:100%;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:16px 0}.grid button{padding:5px 0;background:#efeee6}.grid button.active{outline:2px solid #a75b30}.grid small{display:block;font-size:11px}#notice{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#5b301d;color:white;padding:10px 20px;border-radius:18px;z-index:5}#notice:empty{display:none}footer{position:relative;flex-wrap:wrap}.zen .side{visibility:hidden}.zen main{grid-template-columns:0 1fr 0}.zen .time{font-size:min(19vw,210px)}#song{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}#songs button{text-align:left;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}body.custom .hero{background:#fff9e5c9;border-radius:32px}
+@media(max-width:940px){main{display:flex;flex-direction:column;gap:18px;padding:10px 0}.hero{order:-2;width:100%}.card{width:min(100%,490px)}#tasks{order:-1}.time{font-size:95px}header{flex-wrap:wrap;padding:14px 4%}.zen .side{display:none}.zen main{justify-content:center}.hero{background:#fff9e599;border-radius:28px}.logo+small{display:none}.pill{padding:7px 11px;font-size:13px}}
+
+.hero{min-width:0;background:radial-gradient(ellipse,#fff4dcd9 10%,#fff1d590 56%,transparent 72%);border-radius:36px;padding:18px 0}
+#date{letter-spacing:.12em;font-size:14px;font-weight:500}
+#quote{font:600 21px/1.6 "Songti SC",serif;overflow-wrap:anywhere;margin:4px auto 17px;display:block}
+#quote:after{content:"  ⌄";color:#975a33}
+#timing{font-size:14px;background:#fff6e5bf;border-radius:30px;margin:0 auto 10px;display:block}
+#name{margin-bottom:10px}.time{margin-top:4px;font-size:clamp(67px,8.6vw,145px)}
+.pick{flex:1;text-align:left;overflow-wrap:anywhere;min-width:0}.current{box-shadow:inset 3px 0 #ac6033}
+main{padding:12px 0 4vh}.entry{gap:5px}.card{padding:20px}
+#quotes{max-height:36vh;overflow:auto}dialog{overflow-wrap:anywhere}
+#free{margin-top:10px;font-size:14px}#free[hidden]{display:none}
+.zen .side{display:none}.zen main{display:flex;justify-content:center}.zen .hero{width:min(730px,100%)}
+@media(max-width:940px){.hero{background:#fff6e5c9}.time{font-size:clamp(62px,18vw,98px)}}
+
+body{font-size:16px;background:#23150f url(/cover.jpg) center/cover fixed;min-height:100svh}#photo{z-index:-1;background-color:#3b2319;background-image:url(/cover.jpg)}#photo:after{content:"";position:absolute;inset:0;background:#1b0b042b}
+body.locked>header,body.locked>footer,body.locked>main{display:none}
+#gate:not([hidden]){min-height:100svh;display:flex;align-items:center;justify-content:space-between;padding:6vh 9vw;gap:36px;background:linear-gradient(95deg,#190f09a6,transparent 72%)}
+#gate .brand{color:#fff3de;text-shadow:0 2px 14px #150902;align-self:flex-start;margin-top:12vh}
+.brand h1{font:600 clamp(58px,6vw,96px) "Songti SC",serif;letter-spacing:.16em;margin:0 0 14px}.brand div{font-size:18px;letter-spacing:.42em}.brand small{display:block;color:#f7d4ae;margin:24px 0;letter-spacing:.24em;font:14px Georgia;letter-spacing:.24em}
+#access{width:min(395px,100%);padding:36px 32px 24px;background:#fff7ebf2;border:1px solid #fff4e8ad;border-radius:24px;box-shadow:0 18px 60px #1809044d}
+#access h2{font-size:24px;margin-bottom:24px}#access input{background:#fffaf4;border:1px solid #dec7b2;padding:12px}#access .primary{width:100%;margin:6px 0 14px}#access .row button{padding:6px 0;font-size:14px}#error{font-size:14px;color:#933419}
+header{background:linear-gradient(#160a0580,transparent);color:#fffaf0}header small{color:inherit}.pill{color:#42291f}.hero{background:#28150999;color:#fff6e9;backdrop-filter:blur(6px);filter:none;border:1px solid #ffedcf40;padding:25px 10px}.hero .sub,#quote:after{color:#ffe6c1}.hero .modes,#timing{color:#42291f;background:#fff3dfed}.hero .primary{background:#f4c493;color:#392011}.hero .primary:hover{background:#ffe1bd}.hero button:hover{color:#42291f}
+input[type=checkbox]{width:auto}small,.sub{font-size:14px}#sync:empty{display:none}#sync{position:fixed;top:4px;left:40%;z-index:10;background:#ffefcd}.hero .time{font-size:clamp(60px,8vw,138px)}.zen .hero .time{font-size:min(18vw,180px)}.card{background:#fff7eae8}footer .pill{padding:5px 12px}
+@media(max-width:940px){#gate:not([hidden]){justify-content:center;flex-direction:column;padding:24px 6vw}.brand h1{font-size:48px}#gate .brand{margin:0;align-self:center;text-align:center}.brand small{display:none}#access{padding:26px}.hero .time{font-size:min(20vw,98px)}}
+</style><body class="locked"><div id="gate"><div class="brand"><h1>栖时</h1><div>个人自习室</div><small>QISHI　 /　 STUDY ROOM</small></div><section id="access">正在打开自习室…</section></div><button id="sync" onclick="syncNow()"></button>
+<div id="photo"></div>
+<header><div><b class="logo">栖时</b><small>个人自习室</small></div><div class="row"><button class="pill" onclick="calendar()">▦　月度总览</button><button class="pill" onclick="zen()" id="zen">沉浸模式</button><button class="pill" id="account" onclick="accountPanel()">个人中心</button></div></header>
+<main><section class="card side"><h2>♫　我的音乐</h2><div class="row"><select id="lists" aria-label="歌单" onchange="choose(this.value)"></select><button onclick="newList()">＋ 新建</button><button onclick="manage()">管理</button></div><div class="cover"><i></i></div><div id="song">还没有歌曲</div><audio id="audio" controls></audio><div class="row"><button onclick="previous()">⏮</button><select id="order" aria-label="播放模式"><option>顺序播放</option><option>单曲循环</option><option>随机播放</option></select><button onclick="nextSong()">⏭</button></div><div class="scroll" id="songs"></div><button class="add" onclick="$('files').click()">＋ 导入音乐</button><input hidden id="files" type=file multiple accept="audio/*"></section>
+<section class="hero"><div id="date"></div><button id="quote" title="管理我的 Slogan" onclick="quotes()"></button><div class="modes" id="modes"></div><div class="time" id="time"></div><div id="round" class="sub"></div><h2 id="name"></h2><button id="timing" onclick="settings()"></button><div><button class="pill" onclick="resetClock()" title="重置本轮">↺</button>　<button class="primary" id="start" onclick="toggle()"></button>　<button class="pill" onclick="settings()" title="计时设置">⚙</button></div><button id="free" class="pill" onclick="pick(-1)">自由专注</button> <button id="finish" style="margin-top:14px" onclick="finish()"></button></section>
+<section class="card side" id="tasks"><div class="row"><h2>今日待办</h2><small id="count"></small></div><div class="line"><div id="bar"></div></div><small>点击选择任务 · 拖动调整顺序</small><div id="queue" class="scroll"></div><button class="add" onclick="edit()">＋ 添加任务</button><div id="done"></div></section></main>
+<footer><div class="pill" id="total"></div><div class="pill"><button onclick="pictures.length?change():gallery()" id="theme"></button> · <button onclick="$('pic').click()">上传背景</button><button onclick="gallery()">图库</button><input id="pic" type=file accept="image/*" hidden></div></footer>
+<dialog id="modal"></dialog><div id="notice" role=status></div>
+<script>
+const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),modal=$('modal'),audio=$('audio')
+function popup(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="关闭" onclick="modal.close()">✕</button></div>'+body;if(!modal.open)modal.showModal()}
+let msg;function note(s){$('notice').textContent=s;clearTimeout(msg);msg=setTimeout(()=>$('notice').textContent='',3000)}
+function day(d=new Date()){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+let tasks=[],log={},prefs=[50,10,15,4],mode=0,cycles=0,running=false,spent=0,last=0,expired=false
+let chosen=null,rest=10,lines=[],line='',today=day()
+function setLine(i){line=lines[i]||'';modal.close();render()}
+function delLine(i){if(!confirm('从个人库中删除这句话？'))return;let old=lines.splice(i,1)[0];if(old===line)line=lines[0]||'';render();quotes()}
+function quotes(){popup('我的 Slogan','<p class="sub">选一句放在日期下方，随时可以更换。</p><div id="quotes">'+lines.map((x,i)=>'<div class="entry"><button class="pick" onclick="setLine('+i+')">'+(x===line?'✓　':'')+esc(x)+'</button><button onclick="delLine('+i+')">删除</button></div>').join('')+'</div><form id="qform"><label>新句子<input required maxlength="80" id="newLine" placeholder="写一句想送给自己的话"></label><button class="primary">添加并选用</button></form>')
+$('qform').onsubmit=e=>{e.preventDefault();let x=$('newLine').value.trim();if(!x)return $('newLine').focus();if(!lines.includes(x))lines.unshift(x);setLine(lines.indexOf(x))}}
+function focusM(){return chosen?.[1]??prefs[0]}
+function restM(){return chosen?.[4]??prefs[1]}
+function pick(i){let next=tasks[i]||null;if(next===chosen&&!mode)return
+if((running||spent)&&!confirm('结束本轮并切换？已专注时间保留，不增加任务次数。'))return
+tick();if(modal.open)modal.close();chosen=next;clearRound()}
+function renderDate(){$('date').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+function historyFor(d=day()){return log[d]??={ms:0,names:[]}}
+function duration(n){let m=Math.floor(n/60000);return m>=60?Math.floor(m/60)+'时'+m%60+'分':m?m+'分':Math.floor(n/1000)+'秒'}
+function render(){
+renderDate();$('quote').textContent=line||'＋ 添加我的 Slogan'
+$('free').hidden=!chosen
+$('timing').textContent=mode?'本次休息 '+(mode===2?prefs[2]:rest)+' 分钟 · 调整':'专注 '+focusM()+' 分钟  ·  休息 '+restM()+' 分钟  ✎'
+
+let h=historyFor(),n=h.names.length
+$('count').textContent='完成 '+n+' / '+(tasks.length+n)
+$('bar').style.width=100*n/(tasks.length+n||1)+'%'
+$('queue').innerHTML=tasks.map(([name,m,k,j],i)=>'<div draggable="true" class="entry '+(tasks[i]===chosen?'current':'')+'" ondragstart="event.dataTransfer.setData(\'text/plain\','+i+')" ondragover="event.preventDefault()" ondrop="move(+event.dataTransfer.getData(\'text/plain\'),'+i+')"><small class="drag">⠿</small><button title="完成一次" onclick="complete('+i+')">◯</button><button class="pick" onclick="pick('+i+')">'+(tasks[i]===chosen?'● ':'')+esc(name)+'<br><small>专注 '+m+' · 休 '+tasks[i][4]+' 分　'+j+'/'+k+' 次</small></button><button aria-label="编辑" onclick="edit('+i+')">•••</button></div>').join('')||'<p>清单已空，可自由专注。</p>'
+$('done').innerHTML=n?'<details><summary style="margin-top:15px">今日已完成 · '+n+'</summary>'+h.names.map(x=>'<s>'+esc(x)+'</s>').join('<br>')+'</details>':''
+$('modes').innerHTML=['专注','短休息','长休息'].map((x,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="switchMode('+i+')">'+x+'</button>').join('')
+let t=chosen;$('name').textContent=mode?'休息一下，看看远处':t?t[0]:'自由专注'
+$('round').textContent=mode?'下一项 · '+(t?.[0]||'自由专注'):t?'第 '+(t[3]+1)+' / '+t[2]+' 次':'本组已完成 '+cycles%prefs[3]+' 轮'
+$('start').textContent=expired?'确认结束':running?'Ⅱ　暂停':spent?'▶　继续':mode?'开始休息':'▶　开始专注'
+$('finish').textContent=mode?'跳过休息 →':t?'✓　完成本次':'结束本轮';$('finish').hidden=!mode&&!t&&!spent&&!running
+tick();save()
+}
+function limit(){return 60000*(mode===2?prefs[2]:mode?rest:focusM())}
+function tick(){if(!enabled)return;if(day()!==today){today=day();render();return}
+if(running){let now=Date.now(),end=Math.min(now,last+limit()-spent);while(last<end){let d=new Date(last),cut=Math.min(end,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime());if(!mode)historyFor(day(d)).ms+=cut-last;spent+=cut-last;last=cut}if(spent>=limit()){running=false;expired=true;bell();render();if(mode){clearRound();if(auto[1])toggle();else note('休息结束，可以开始下一轮了')}else if(!modal.open)finish();return}}
+let s=Math.ceil((limit()-spent)/1000);$('time').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');document.title=running?$('time').textContent+' · 栖时':'栖时 · 个人自习室';$('total').textContent='今日专注　'+duration(historyFor().ms)+'　·　完成 '+historyFor().names.length+' 项'}
+function toggle(){try{ctx??=new AudioContext();ctx.resume()}catch{}if(expired)return finish();tick();if(expired)return;running=!running;last=Date.now();render()}
+function clearRound(i=0){mode=i;spent=0;expired=running=false;render()}
+function switchMode(i){if(i===mode)return;if((spent||running)&&!confirm('结束当前计时？已投入的专注时间会保留。'))return;tick();if(i===1)rest=restM();clearRound(i)}
+function resetClock(){if((spent||running)&&confirm('重置本轮？已投入的专注时间会保留，不增加次数。')){tick();clearRound(mode)}}
+function advance(i){let t=tasks[i];if(++t[3]>=t[2]){historyFor().names.push(t[0]);tasks.splice(i,1);if(t===chosen)chosen=tasks[i]||tasks[0]||null}}
+function complete(i){if(tasks[i]===chosen&&!mode)return finish();if(confirm('为「'+tasks[i][0]+'」记一次完成？')){advance(i);render()}}
+function finish(){if(mode)return clearRound();if(running){tick();running=false;render()}
+popup(expired?'专注时间到':'结束本次专注？','<p>'+esc(chosen?.[0]||'自由专注')+' · 本轮 '+duration(spent)+'</p><p class="sub">已记录实际专注时间。'+(chosen?'确认完成将增加一次任务进度。':'本轮不影响任务清单。')+'</p><button class="primary" onclick="settle(true)">'+(chosen?'确认完成':'进入休息')+'</button> <button onclick="settle(false)">只记时间</button>')}
+function settle(ok){modal.close();rest=restM();if(ok&&chosen)advance(tasks.indexOf(chosen));if(expired)cycles++;clearRound(ok||expired?(expired&&cycles%prefs[3]===0?2:1):0);if(mode&&auto[0])toggle()}
+function locked(){if(spent||running){note('请先结束或重置本轮，再调整时长');return true}return false}
+function move(i,j){if(!tasks[i]||i===j||!tasks[j])return;tasks.splice(j,0,tasks.splice(i,1)[0]);render()}
+function field(label,id,v,max=180,min=1){return '<label>'+label+'<input required type=number id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"></label>'}
+function edit(i=tasks.length){let t=tasks[i]||['',prefs[0],1,0,prefs[1]];if(t===chosen&&!mode&&locked())return
+popup(tasks[i]?'编辑任务':'添加任务','<form id="form"><label>任务名称<input required maxlength="40" id="title" value="'+esc(t[0])+'"></label>'+field('每次专注（分钟）','mins',t[1])+field('每次休息（分钟）','brk',t[4])+field('计划次数（1 为单次）','times',t[2],99,t[3]+1)+'<button class="primary">保存</button></form>'+(tasks[i]?'<hr><button onclick="modal.close();move('+i+',0)">移至首位</button><button onclick="removeTask('+i+')">删除任务</button>':''))
+$('form').onsubmit=e=>{e.preventDefault();if(!$('title').value.trim())return $('title').focus();Object.assign(t,[$('title').value.trim(),+$('mins').value,+$('times').value,t[3],+$('brk').value]);tasks[i]=t;modal.close();render()}}
+function removeTask(i){if(confirm('删除任务？历史专注时间仍保留。')){if(chosen===tasks[i])chosen=null;tasks.splice(i,1);modal.close();render()}}
+function settings(){if(locked())return
+let values=mode?[mode===2?prefs[2]:rest]:chosen?[focusM(),restM()]:prefs
+popup(mode?'调整休息':chosen?'任务 · '+esc(chosen[0]):'自由专注与默认设置','<form id="form">'+values.map((v,i)=>field(mode?'本次休息（分钟）':['专注（分钟）','休息（分钟）','长休息（分钟）','每几轮后长休息'][i],'v'+i,v,i===3?12:180)).join('')+'<p class="sub">'+(mode?(mode===2?'同步修改默认长休息。':'只调整本次休息。'):chosen?'仅修改此任务，与右侧任务栏同步。':'适用于自由专注和新任务，已有任务保持原值。')+'</p><button class="primary">保存设置</button></form>')
+$('form').onsubmit=e=>{e.preventDefault();let v=values.map((x,i)=>+$('v'+i).value);if(mode===2)prefs[2]=v[0];else if(mode)rest=v[0];else if(chosen){chosen[1]=v[0];chosen[4]=v[1]}else prefs=v;modal.close();render()}}
+function calendar(d=new Date()){let y=d.getFullYear(),m=d.getMonth(),sum=0,n=0,cells='',sel=historyFor(day(d));for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let h=log[day(new Date(y,m,i))]||{ms:0,names:[]};sum+=h.ms;n+=h.names.length;cells+='<button class="'+(i===d.getDate()?'active':'')+'" style="'+(h.ms?'background:#eacaac':'')+'" onclick="calendar(new Date('+y+','+m+','+i+'))">'+i+'<small>'+(h.ms?duration(h.ms):h.names.length?'✓':'–')+'</small></button>'}
+popup('月度总览','<div class="row"><button onclick="calendar(new Date('+y+','+(m-1)+',1))">‹</button><b>'+y+' 年 '+(m+1)+' 月</b><button onclick="calendar(new Date('+y+','+(m+1)+',1))">›</button></div><center>专注 '+duration(sum)+'　·　完成 '+n+' 项</center><div class="grid">'+[...'一二三四五六日'].map(x=>'<small>'+x+'</small>').join('')+'<i></i>'.repeat((new Date(y,m,1).getDay()+6)%7)+cells+'</div><h3>'+d.getDate()+' 日 · '+duration(sel.ms)+'</h3>'+(sel.names.map(x=>'✓ '+esc(x)).join('<br>')||'当天暂无已完成任务'))}
+let lists=[{name:'午后自习',songs:[]}],active=0,index=-1
+function choose(i){deck=[];past=[];active=+i;index=-1;audio.pause();audio.removeAttribute('src');audio.load();music()}
+function music(){let l=lists[active];$('lists').innerHTML=lists.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+' ('+x.songs.length+')</option>').join('');$('lists').value=active;$('song').textContent=l.songs[index]?.name||'选择一首音乐';$('songs').innerHTML=l.songs.map((x,i)=>'<button onclick="playAt('+i+')" class="'+(i===index?'current':'')+'">'+(i===index?'♫ ':'')+esc(x.name)+'</button>').join('')}
+function newList(){let name=prompt('新歌单名称')?.trim();if(name){lists.push({name,songs:[]});choose(lists.length-1);save()}}
+function playAt(i){let l=lists[active].songs;if(!l.length)return note('请先导入音乐');if(index>=0)past.push(index);index=(i+l.length)%l.length;audio.src=l[index].url;audio.play().catch(()=>note('请检查歌曲格式或手动播放'));music()}
+audio.onended=()=>$('order').selectedIndex===1?playAt(index):nextSong()
+function zen(){$('zen').textContent=document.body.classList.toggle('zen')?'退出沉浸':'沉浸模式'}
+let version='',enabled=false,busy=false,pending='',pictures=[],theme=0,tail='',conflict=false,auto=[false,false,true],ctx
+async function api(url,method='GET',body,headers={}){
+ let r=await fetch(url,{method,body,headers:{'x-room':'1',...headers},cache:'no-store'}),data=await r.json()
+ if(!r.ok)throw Object.assign(new Error(data),{status:r.status});return data
+}
+function save(){
+ if(!enabled||conflict)return
+ pending=JSON.stringify({tasks,log,prefs,lines,line,cycles,lists,pictures,theme,auto,order:$('order').selectedIndex,clock:{sel:tasks.indexOf(chosen),rest,mode,running,last,spent,expired}})
+ flush()
+}
+async function flush(){
+ if(busy||!pending||conflict)return
+ busy=true
+ try{while(pending){let body=pending;pending='';try{version=await api('/state','PUT',body,{'x-version':version});$('sync').textContent=''}catch(e){pending=pending||body;conflict=e.status===409||e.status===401;$('sync').textContent=conflict?e.message+' · 重新载入':'同步失败 · 重试';break}}}finally{busy=false}
+}
+function syncNow(){if(conflict)location.reload();else flush()}
+async function startRoom(fresh=false){
+ let x=await api('/state');tail=x.tail;version=x.version
+ tasks=[];lines=[];line=''
+ if(x.data){
+ let d=x.data;({tasks,log,prefs,lines,line,cycles,lists,pictures,theme,auto}=d);$('order').selectedIndex=d.order||0
+ const c=d.clock;({rest,mode,running,last,spent,expired}=c);chosen=tasks[c.sel]||null
+ if(fresh&&pictures.length)theme=(theme+1+Math.floor(Math.random()*pictures.length))%(pictures.length+1)
+ }
+ $('gate').hidden=true;document.body.classList.remove('locked');$('account').textContent='个人中心';enabled=true;change(theme);music();tick();render()
+}
+function gate(action='login',error=''){
+ let reg=action==='register',reset=action==='reset',title=reg?'创建账号':reset?'重设密码':'登录自习室'
+ $('access').innerHTML='<h2>'+title+'</h2><form id="sign"><label>手机号<input name="phone" type="tel" autocomplete="username" placeholder="输入手机号" required pattern="[+]?[0-9]{7,15}"></label>'+(reset?'<label>恢复码<input name="code" required></label>':'')+'<label>'+(reset?'新':'')+'密码<input name="password" type="password" required autocomplete="'+(reg||reset?'new-password':'current-password')+'" placeholder="至少 8 位" minlength="8" maxlength="128"></label>'+((reg||reset)?'<label>确认密码<input required name="repeat" type="password" autocomplete="new-password"></label><small>手机号用作登录名，不发送短信。请妥善保管注册后生成的恢复码。</small>':'')+'<p id="error" role="alert"></p><button class="primary">'+title+'</button></form><div class="row">'+(reg||reset?'<button id="back">返回登录</button>':'<button id="register">注册账号</button><button id="reset">忘记密码</button>')+'</div>'
+ $('error').textContent=error
+ if(reg||reset)$('back').onclick=()=>gate()
+ else{$('register').onclick=()=>gate('register');$('reset').onclick=()=>gate('reset')}
+ $('sign').onsubmit=async e=>{
+ e.preventDefault();let f=e.currentTarget,o=Object.fromEntries(new FormData(f))
+ if(o.repeat&&o.password!==o.repeat)return $('error').textContent='两次密码不一致'
+ let btn=f.querySelector('button');btn.disabled=true
+ try{let r=await api('/auth','POST',JSON.stringify({...o,action}));f.reset()
+ if(r.recovery){$('access').innerHTML='<h2>请保存你的恢复码</h2><p>忘记密码时需要这段恢复码。仅显示一次，请单独妥善保存。</p><p style="user-select:all;overflow-wrap:anywhere">'+esc(r.recovery)+'</p><button class="primary" onclick="location.reload()">已保存，进入自习室</button>';return}
+ await startRoom(true)
+ }catch(err){$('error').textContent=err.message;btn.disabled=false}
+ }
+}
+function accountPanel(){
+ popup('个人中心 · 尾号 '+tail,auto.map((v,i)=>'<label><input type="checkbox" '+(v?'checked':'')+' onchange="auto['+i+']=this.checked;save()"> '+['自动开始休息','休息结束自动专注','到点提示音'][i]+'</label>').join('')+'<p class="sub">记录保存到云端，请避免在多个窗口同时操作。</p><button onclick="gallery()">管理背景</button><button onclick="logout()">退出登录</button>')
+}
+async function logout(){
+ if(!confirm('结束本轮并退出？已专注时间保留。'))return
+ tick();clearRound();while(busy)await new Promise(r=>setTimeout(r,80))
+ if(pending&&!confirm('尚有未同步修改，仍然退出？'))return
+ await api('/logout','POST');location.reload()
+}
+function change(i=(theme+1)%(pictures.length+1)){
+ theme=i;let src=i?pictures[i-1]:'/cover.jpg'
+ $('photo').style.backgroundImage='url("'+src+'")';$('theme').textContent='⟳　'+(i?'自选背景 '+i:'夜读');save()
+}
+function gallery(){popup('我的背景','<button onclick="change(0);modal.close()">夜读 · 默认</button>'+pictures.map((x,i)=>'<div class="row"><button onclick="change('+(i+1)+');modal.close()"><img style="width:100px" src="'+esc(x)+'"> 背景 '+(i+1)+'</button><button onclick="delPic('+i+')">删除</button></div>').join('')+'<button class="add" onclick="modal.close();$(\'pic\').click()">上传背景</button>')}
+async function delPic(i){if(!confirm('删除这张背景？'))return;let url=pictures.splice(i,1)[0];change(0);gallery();await api(url,'DELETE')}
+async function upload(e,pic){
+ let target=lists[active];for(let f of e.target.files){
+ try{note('正在上传 '+f.name);let url=await api('/upload','POST',f)
+ if(pic){pictures.push(url);change(pictures.length)}else{target.songs.push({name:f.name,url});music();save()}note('已上传')}
+ catch(err){note(err.message)}
+ }e.target.value=''
+}
+$('files').onchange=e=>upload(e,false);$('pic').onchange=e=>upload(e,true)
+function manage(){
+ const l=lists[active];popup('管理歌单','<label>名称<input id="lname" maxlength="40" value="'+esc(l.name)+'"></label><button onclick="rename()">保存名称</button><button onclick="delSong(-1)">删除歌单</button>'+l.songs.map((x,i)=>'<div class="entry"><span>'+esc(x.name)+'</span><button onclick="delSong('+i+')">删除</button></div>').join(''))
+}
+function rename(){let n=$('lname').value.trim();if(n)lists[active].name=n;music();save();modal.close()}
+async function delSong(i){
+ if(!confirm(i<0?'删除整个歌单及歌曲？':'删除这首歌曲？'))return
+ let removed=i<0?lists.splice(active,1)[0].songs:lists[active].songs.splice(i,1)
+ if(!lists.length)lists.push({name:'我的歌单',songs:[]})
+ choose(i<0?0:active);modal.close();save();for(let x of removed)await api(x.url,'DELETE')
+}
+let deck=[],past=[]
+function nextSong(){
+ let n=lists[active].songs.length
+ if($('order').selectedIndex!==2||n<2)return playAt(index+1)
+ if(!deck.length){deck=Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-.5);if(deck.at(-1)===index)deck.unshift(deck.pop())}
+ playAt(deck.pop())
+}
+function previous(){if(!past.length)return playAt(index-1);let i=past.pop();index=-1;playAt(i)}
+$('order').onchange=()=>{deck=[];save()}
+function bell(){if(!auto[2]||!ctx)return;let osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=660;gain.gain.setValueAtTime(.18,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.2);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+1.2)}
+startRoom().catch(e=>gate('login',e.status===401?'':e.message))
+setInterval(()=>{if(enabled&&!conflict)tick()},250)
+window.addEventListener('beforeunload',e=>{if((busy||pending)&&!conflict){e.preventDefault();e.returnValue=true}})
+</script></html>
